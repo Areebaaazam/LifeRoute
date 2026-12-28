@@ -5,10 +5,12 @@ LifeRoute models the month-by-month cashflow and weekly time commitments of a UA
 
 ## Start the backend
 
+The tested backend is on the **areeba-backend** branch, awaiting approved integration into main. Clone that branch explicitly:
+
 Python 3.12 recommended. No database, accounts, API keys, or paid services required.
 
 ```bash
-git clone https://github.com/Areebaaazam/LifeRoute.git
+git clone --branch areeba-backend https://github.com/Areebaaazam/LifeRoute.git
 cd LifeRoute
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
@@ -44,7 +46,7 @@ The bundled [FX snapshot](data/exchange_rates.json) uses the [ECB's 24 December 
 
 | Component | Owner | Status |
 |---|---|---|
-| Calculation engine, scenarios, API, FX and GitHub | Areeba | Backend implemented, test locally |
+| Calculation engine, scenarios, API, FX and GitHub | Areeba | Backend implemented; 26 local tests passed |
 | Student frontend and charts | Fejro | Integrate using v1 endpoints |
 | Cheapest realistic fix and AI explanation | Yash | Candidate evaluation contract ready; own implementation pending |
 | Sourced university data and presentation | Aiman | Catalog interface ready; real entries pending |
