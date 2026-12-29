@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reference_date": "2026-12-24",
-  "checked_on": "2026-12-28",
+  "checked_on": "2026-12-29",
   "base_currency": "EUR",
   "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261224.pdf",
   "note": "ECB reference rates are informational, not transaction prices. AED/USD fixed for LifeRoute per project specification; not quoted by the ECB.",
@@ -15,7 +15,8 @@
     "CAD": "1.5362",
     "CNY": "7.1433",
     "HKD": "8.3825",
-    "SGD": "1.3894"
+    "SGD": "1.3894",
+    "INR": "99.3505"
   },
   "aed_per_usd": "3.6725"
 }
