@@ -2,7 +2,7 @@ from decimal import Decimal
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Currency = Literal["AED","USD","EUR","JPY","GBP","CNY","CHF","AUD","CAD","HKD","SGD"]
+Currency = Literal["AED","USD","EUR","JPY","GBP","CNY","CHF","AUD","CAD","HKD","SGD","INR"]
 Money = Annotated[Decimal,Field(ge=0,le=10_000_000,max_digits=10,decimal_places=2,allow_inf_nan=False)]
 Hours = Annotated[Decimal,Field(ge=0,le=168,max_digits=5,decimal_places=2,allow_inf_nan=False)]
 Percent = Annotated[Decimal,Field(ge=0,le=100,max_digits=5,decimal_places=2,allow_inf_nan=False)]
