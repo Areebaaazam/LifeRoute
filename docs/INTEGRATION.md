@@ -2,6 +2,8 @@
 
 ## Endpoints
 
+Run python -m uvicorn app:app from the repository root for the combined planner and simulator. POST /v1/plan takes a plan with empty scenarios and baseline_changes, mode (base, loss, job or split), event (one-based month), cut_limit (monthly amount in input currency) and allow_split (boolean). The result includes baseline, active, status, tested and an optional fix with a verified projection. POST /v1/explain takes the same payload and returns source and text. See planner.py and tests/test_planner.py for examples.
+
 - `GET /health`: health, API version and FX reference date.
 - `GET /v1/exchange-rates`: supported currencies, reference date, checked-on date, source and units per USD.
 - `GET /v1/universities`: Aiman's catalog, with explicit pending status until verified data arrives.
@@ -33,7 +35,7 @@ Both input and display currency are selected separately. Changing display curren
 
 ### Yash — optimizer and AI integration
 
-Use the same endpoint to test up to 12 candidate scenarios per request. Example:
+Use the same endpoint to test up to 12 custom scenarios per request. Example:
 
 ```json
 {"name":"Lose scholarship + reduce spending","changes":[{"from_month":7,"lose_scholarship":true,"monthly_living_cost":"1200"}]}
@@ -54,3 +56,4 @@ The frontend reads a catalog entry and explicitly adapts the chosen source data 
 ## Failure modes
 
 422 means invalid/missing data; render the field path and ask the student to correct it. 413 means oversized request; limit input. Network/500 errors should show that the simulation could not be calculated, not cached or fabricated numbers. Do not send names, student IDs or documents. API currently binds localhost in setup instructions; a hosted deployment needs HTTPS, explicit origins, proxy request/rate limits and security review.
+
