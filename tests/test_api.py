@@ -22,7 +22,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result["scenarios"][1]["feasible"])
     async def test_rates(self):
         r=await self.client.get("/v1/exchange-rates"); d=r.json()
-        self.assertEqual(len(d["units_per_usd"]),11)
+        self.assertEqual(len(d["units_per_usd"]),12)
         self.assertEqual(d["units_per_usd"]["AED"],"3.6725")
         self.assertEqual(d["reference_date"],"2026-12-24")
     async def test_universities_not_fabricated(self):

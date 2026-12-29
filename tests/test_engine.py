@@ -87,7 +87,7 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(a["summary"]["usd"],b["summary"]["usd"])
             self.assertEqual(a["first_deficit_month"],b["first_deficit_month"])
     def test_all_currencies_rates(self):
-        self.assertEqual(set(RATES),{"AED","USD","EUR","JPY","GBP","CNY","CHF","AUD","CAD","HKD","SGD"})
+        self.assertEqual(set(RATES),{"AED","USD","EUR","JPY","GBP","CNY","CHF","AUD","CAD","HKD","SGD","INR"})
         self.assertEqual(usd(D("367.25"),"AED"),D("100.00"))
         self.assertEqual(display(D("100"),"AED"),"367.25")
         self.assertEqual(usd(D("100"),"USD"),D("100.00"))
