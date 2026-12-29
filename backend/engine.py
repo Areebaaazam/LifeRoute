@@ -32,8 +32,10 @@ def project(plan:Plan,scenario:Scenario|None=None):
     due={}
     payments=plan.tuition_schedule if scenario is None or scenario.payment_plan is None else scenario.payment_plan
     for p in payments: due[p.month]=due.get(p.month,ZERO)+p.amount
+    other_due={}
+    for p in plan.scheduled_other_costs: other_due[p.month]=other_due.get(p.month,ZERO)+p.amount
     rows=[]
-    total_income=total_expenses=total_gross=total_scholarship=ZERO
+    total_income=total_expenses=total_gross=total_scholarship=total_scheduled_other=ZERO
     for i in range(1,plan.duration_months+1):
         m=apply_changes(plan.monthly.model_dump(),plan.baseline_changes,i)
         if scenario: m=apply_changes(m,scenario.changes,i)
@@ -45,7 +47,9 @@ def project(plan:Plan,scenario:Scenario|None=None):
         tuition=gross-discount
         living,transport,other_cost=(convert(m[k]) for k in ("monthly_living_cost","monthly_transport_cost","monthly_other_cost"))
         income=wages+support+grant+other_income
-        expenses=tuition+living+transport+other_cost
+        scheduled_other=convert(other_due.get(i,ZERO))
+        expenses=tuition+living+transport+other_cost+scheduled_other
+        total_scheduled_other+=scheduled_other
         net=income-expenses
         opening=balance
         balance+=net
@@ -63,13 +67,13 @@ def project(plan:Plan,scenario:Scenario|None=None):
         amounts=dict(opening_balance=opening,work_income=wages,support=support,cash_grant=grant,
                      other_income=other_income,income=income,gross_tuition=gross,tuition_discount=discount,
                      net_tuition=tuition,living_cost=living,transport_cost=transport,other_cost=other_cost,
-                     expenses=expenses,net=net,closing_balance=balance)
+                     scheduled_other_cost=scheduled_other,expenses=expenses,net=net,closing_balance=balance)
         rows.append({"month":i,"label":month_label(plan.start_month,i-1),"is_deficit":balance<ZERO,
                      "scholarship_percent":str(m["scholarship_percent"]),"usd":money(amounts),"display":visual(amounts),
                      "weekly_hours":{"work":str(work),"study":str(study),"other":str(other),"total":str(total),
                                      "work_excess":str(work_excess),"total_excess":str(total_excess),"over_limit":bool(work_excess or total_excess)}})
     amounts=dict(initial_savings=initial,total_income=total_income,total_expenses=total_expenses,
-                 gross_tuition=total_gross,total_scholarship_value=total_scholarship,final_balance=balance,
+                 gross_tuition=total_gross,total_scheduled_other_cost=total_scheduled_other,total_scholarship_value=total_scholarship,final_balance=balance,
                  minimum_balance=minimum,funding_gap=max(ZERO,-minimum))
     return {"name":scenario.name if scenario else "Baseline","financially_viable":first_deficit is None,
             "time_viable":first_time_issue is None,"feasible":first_deficit is None and first_time_issue is None,
@@ -80,7 +84,7 @@ def simulate(plan:Plan):
     return {"schema_version":1,"calculation_currency":"USD","input_currency":plan.input_currency,
             "display_currency":plan.display_currency,"exchange_rate_reference_date":SNAPSHOT["reference_date"],
             "assumptions":{"weeks_per_month":"52/12","cashflow_timing":"month-end netting",
-                           "scholarship":"tuition percentage plus recurring cash grant; loss removes both",
+                           "scholarship":"tuition percentage plus recurring cash grant; loss removes both; scheduled non-tuition costs are not discounted",
                            "rounding":"booked lines converted to USD cents, ROUND_HALF_UP; display separately rounded",
                            "limits":"user-defined planning limits, not legal/institutional rules"},
             "baseline":project(plan),"scenarios":[project(plan,s) for s in plan.scenarios]}

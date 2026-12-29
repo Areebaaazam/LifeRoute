@@ -15,6 +15,9 @@ def simple(**kw):
           "weekly_study_hours":"30","monthly_living_cost":"250","scholarship_percent":"50"},
           "tuition_schedule":[{"month":1,"amount":"600"},{"month":3,"amount":"600"}]}
     data.update(kw)
+    # Fixtures explicitly supply zero for cost categories not under test.
+    for key in ("monthly_living_cost","monthly_transport_cost","monthly_other_cost"):
+        data["monthly"].setdefault(key,"0")
     return data
 
 def run(data): return simulate(Plan.model_validate(data))
@@ -63,6 +66,17 @@ class EngineTests(unittest.TestCase):
         p=simple(scenarios=[{"name":"split","payment_plan":[{"month":i,"amount":"400"} for i in range(1,4)]}])
         out=run(p); self.assertEqual(out["baseline"]["summary"]["usd"]["gross_tuition"],out["scenarios"][0]["summary"]["usd"]["gross_tuition"])
         self.assertEqual(out["baseline"]["summary"]["usd"]["final_balance"],out["scenarios"][0]["summary"]["usd"]["final_balance"])
+    def test_scheduled_non_tuition_expense_not_discounted(self):
+        p=simple(scheduled_other_costs=[{"month":1,"amount":"50"},{"month":1,"amount":"25"}],
+            scenarios=[{"name":"split","payment_plan":[{"month":i,"amount":"400"} for i in range(1,4)]}])
+        out=run(p)
+        self.assertEqual(out["baseline"]["timeline"][0]["usd"]["scheduled_other_cost"],"75.00")
+        self.assertEqual(out["baseline"]["timeline"][0]["usd"]["closing_balance"],"-65.00")
+        self.assertEqual(out["baseline"]["summary"]["usd"]["total_scheduled_other_cost"],"75.00")
+        self.assertEqual(out["scenarios"][0]["timeline"][0]["usd"]["scheduled_other_cost"],"75.00")
+        self.assertEqual(out["baseline"]["summary"]["usd"]["final_balance"],"-145.00")
+        with self.assertRaises(ValidationError):
+            run(simple(scheduled_other_costs=[{"month":4,"amount":"1"}]))
     def test_duplicate_due_same_month(self):
         p=simple(tuition_schedule=[{"month":1,"amount":"300"},{"month":1,"amount":"300"}])
         self.assertEqual(rows(p)[0]["usd"]["gross_tuition"],"600.00")

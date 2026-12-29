@@ -4,7 +4,7 @@
 
 - `GET /health`: health, API version and FX reference date.
 - `GET /v1/exchange-rates`: supported currencies, reference date, checked-on date, source and units per USD.
-- `GET /v1/universities`: Aiman's catalog, with explicit pending status until verified data arrives.
+- `GET /v1/universities`: Five sourced, partial university presets. Missing values are not zero.
 - `POST /v1/simulate`: pure simulation. Complete input example: [demo-plan.json](../examples/demo-plan.json). Interactive OpenAPI: `http://127.0.0.1:8000/docs`.
 
 ### Fejro — browser integration
@@ -49,7 +49,13 @@ Use only numeric values produced by the API in AI explanations. If AI unavailabl
 
 Populate [data/universities.json](../data/universities.json) with entries following [university-record.schema.json](university-record.schema.json). An example **synthetic** record is in [examples/university-record.example.json](../examples/university-record.example.json); do not copy its amounts into the live catalog. Each actual tuition/fee and scholarship record needs an official source URL, as-of date, program scope, and stated period; living cost estimates must be marked as estimates, ideally with source and range. No guessed policy or student eligibility.
 
-The frontend reads a catalog entry and explicitly adapts the chosen source data into `monthly` and `tuition_schedule`; editable presets are not a promise of fees or scholarships. The planner remains usable without catalog data through manual entry. Aiman and Fejro should agree on the program/semester mapping; credit-based fees require selected credit count. No university values are hardcoded by the backend.
+The Dec 29 catalog includes five universities, with status `verified_partial`. Each array contains options, not simultaneous charges: choose the applicable rate (e.g. AUS 12–16 credits or part-time, then add overload only if applicable). Housing room types are alternatives. Source dates and labels must remain visible. No automatic scholarship eligibility, award amount, or credit/semester schedule is inferred. The selected actual credits, due months, award and payment schedule must be confirmed by the student. For a scholarship with a first-year-only pool spread across the degree, use the actual award instalments to set period-specific discounts; do not apply the advertised percent to every year. If a scholarship covers non-tuition fees or housing, enter the actual uncovered amounts for those costs (update upon loss using a separately prepared plan; the standard loss scenario only removes tuition waiver/recurring grant). No automatic interpretation of scholarship policies.
+
+**Required inputs:** the API now rejects missing, null, blank or invalid `monthly.monthly_living_cost` (food and housing not elsewhere scheduled), `monthly.monthly_transport_cost`, `monthly.monthly_other_cost` (personal/other expenses) and absent `tuition_schedule` with 422. Keep unknown values blank in UI and block simulation until each is confirmed; never populate zero automatically. Explicit zero is allowed if covered by family or another payment already entered. `tuition_schedule: []` is valid only for intentionally tuition-free plans. Show a cost completeness warning before submission; API enforces the required fields, not the correctness of student estimates.
+
+Use additive `scheduled_other_costs: [{"month":1,"amount":"7000"}]` for lump-sum non-tuition bills (housing, mandatory fees, deposits). They are included in expenses but not discounted by tuition scholarship or moved by tuition installment scenarios. If no scheduled fees apply (or they are intentionally covered in monthly other expenses), omit the list or use []. Do not double-count. Read new `timeline[].display.scheduled_other_cost` and `summary.display.total_scheduled_other_cost`. Refund entries are not automatically inferred; enter confirmed refunds as income in the correct month. Cost periods known only as 'per_course' cannot be mapped until the number of applicable courses is selected.
+
+Manual entry remains usable. If actual fees or due months are unknown, label the estimate and require explicit confirmation; do not present the result as a confirmed affordability estimate.
 
 ## Failure modes
 

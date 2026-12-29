@@ -25,10 +25,43 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(d["units_per_usd"]),11)
         self.assertEqual(d["units_per_usd"]["AED"],"3.6725")
         self.assertEqual(d["reference_date"],"2026-12-24")
-    async def test_universities_not_fabricated(self):
+    async def test_university_catalog_sourced_and_partial(self):
+        from jsonschema import Draft202012Validator, FormatChecker
         r=await self.client.get("/v1/universities")
-        self.assertEqual(r.json()["universities"],[])
-        self.assertEqual(r.json()["status"],"awaiting_team_verified_dataset")
+        self.assertEqual(r.status_code,200)
+        d=r.json()
+        self.assertEqual(d["status"],"verified_partial")
+        records=d["universities"]
+        self.assertEqual({x["id"] for x in records},{"aus","ku","hwd","aud","uaeu"})
+        schema=json.loads((Path(__file__).resolve().parents[1]/"docs/university-record.schema.json").read_text())
+        validator=Draft202012Validator(schema,format_checker=FormatChecker())
+        for record in records:
+            validator.validate(record)
+            self.assertTrue(record["tuition"])
+            self.assertTrue(record["notes"])
+            for cost in record["tuition"]+record["fees"]+record["living_costs"]:
+                self.assertGreater(float(cost["amount"]),0)
+                self.assertTrue(cost["source_url"].startswith("https://"))
+        self.assertEqual([x["amount"] for x in records[0]["tuition"]],["55438","4825","3696"])
+        self.assertEqual(records[0]["living_costs"][0]["period"],"per_semester")
+        self.assertEqual(records[2]["living_costs"],[])
+    async def test_expenses_missing_are_not_zero(self):
+        import copy
+        for field in ("monthly_living_cost","monthly_transport_cost","monthly_other_cost"):
+            for value in (None,"","MISSING"):
+                p=copy.deepcopy(self.plan)
+                if value=="MISSING": del p["monthly"][field]
+                else: p["monthly"][field]=value
+                r=await self.client.post("/v1/simulate",json=p)
+                self.assertEqual(r.status_code,422)
+                self.assertTrue(any(e["loc"]==["body","monthly",field] for e in r.json()["detail"]))
+        p=copy.deepcopy(self.plan); del p["tuition_schedule"]
+        self.assertEqual((await self.client.post("/v1/simulate",json=p)).status_code,422)
+    async def test_explicit_zero_expenses_allowed(self):
+        p=self.plan
+        for field in ("monthly_living_cost","monthly_transport_cost","monthly_other_cost"): p["monthly"][field]="0"
+        p["tuition_schedule"]=[]; p["scenarios"]=[]
+        self.assertEqual((await self.client.post("/v1/simulate",json=p)).status_code,200)
     async def test_validation_no_input_echo(self):
         self.plan["initial_savings"]="private-text"
         r=await self.client.post("/v1/simulate",json=self.plan)

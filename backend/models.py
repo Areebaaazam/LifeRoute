@@ -22,9 +22,9 @@ class Monthly(Strict):
     weekly_work_hours: Hours = Decimal(0)
     weekly_study_hours: Hours = Decimal(0)
     weekly_other_hours: Hours = Decimal(0)
-    monthly_living_cost: Money = Decimal(0)
-    monthly_transport_cost: Money = Decimal(0)
-    monthly_other_cost: Money = Decimal(0)
+    monthly_living_cost: Money
+    monthly_transport_cost: Money
+    monthly_other_cost: Money
     scholarship_percent: Percent = Decimal(0)
 
 class Change(Strict):
@@ -70,7 +70,8 @@ class Plan(Strict):
     display_currency: Currency = "AED"
     initial_savings: Money = Decimal(0)
     monthly: Monthly
-    tuition_schedule: list[Payment] = Field(default_factory=list,max_length=120)
+    tuition_schedule: list[Payment] = Field(max_length=120)
+    scheduled_other_costs: list[Payment] = Field(default_factory=list,max_length=120)
     max_work_hours_week: Hours = Decimal(20)
     max_total_hours_week: Hours = Decimal(60)
     baseline_changes: list[Change] = Field(default_factory=list,max_length=120)
@@ -81,6 +82,8 @@ class Plan(Strict):
             raise ValueError("max work hours cannot exceed max total hours")
         if any(p.month > self.duration_months for p in self.tuition_schedule):
             raise ValueError("tuition month outside degree")
+        if any(p.month > self.duration_months for p in self.scheduled_other_costs):
+            raise ValueError("scheduled non-tuition cost month outside degree")
         names=[s.name.casefold().strip() for s in self.scenarios]
         if len(set(names)) != len(names) or "baseline" in names:
             raise ValueError("scenario names must be unique; Baseline is reserved")

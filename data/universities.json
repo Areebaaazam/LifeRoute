@@ -1,6 +1,385 @@
 {
   "schema_version": 1,
-  "status": "awaiting_team_verified_dataset",
-  "universities": [],
-  "note": "Aiman supplies 3–5 sourced university records. No unverified fees presented as facts."
+  "status": "verified_partial",
+  "universities": [
+    {
+      "id": "aus",
+      "name": "American University of Sharjah",
+      "program": "Undergraduate tuition (BSc Computer Science candidate)",
+      "currency": "AED",
+      "checked_on": "2026-12-29",
+      "tuition": [
+        {
+          "label": "Full-time tuition, 12–16 credits, 2026–27",
+          "amount": "55438",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Part-time tuition, below 12 credits; alternative to full-time rate",
+          "amount": "4825",
+          "period": "per_credit",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Overload charge, only credits above 16",
+          "amount": "3696",
+          "period": "per_credit",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "fees": [
+        {
+          "label": "Mandatory activity fee including 5% VAT",
+          "amount": "443.10",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Mandatory industry credentials and skills fee including VAT",
+          "amount": "73.50",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Lab/technology A if applicable",
+          "amount": "1552",
+          "period": "per_course",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Lab/technology B if applicable",
+          "amount": "1700",
+          "period": "per_course",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Hospital charge including VAT",
+          "amount": "118.13",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": true
+        }
+      ],
+      "scholarships": [
+        {
+          "name": "President's Scholarship",
+          "policy_summary": "Fall first-time applicants who completed secondary education outside UAE; competitive; covers tuition and lab fees, housing, stipend, tickets and insurance; renewal according to offer. Do not assume award or stipend amount.",
+          "source_url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+          "checked_on": "2026-12-29"
+        },
+        {
+          "name": "Merit Scholarship",
+          "policy_summary": "10–20% tuition and lab fees; grades 10–11 equivalent at least 95%; no transfers; funding/renewal subject to offer.",
+          "source_url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+          "checked_on": "2026-12-29"
+        }
+      ],
+      "living_costs": [
+        {
+          "label": "Sharing room, base rate before applicable discount",
+          "amount": "7000",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Semi-private room, alternative",
+          "amount": "11000",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Private room, alternative",
+          "amount": "15000",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Dorm utilities including VAT",
+          "amount": "304.50",
+          "period": "per_semester",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Refundable dorm deposit",
+          "amount": "1000",
+          "period": "one_time",
+          "source_url": "https://www.aus.edu/sites/default/files/fall-2026-payment-of-fees-guide-undergraduate-students.pdf",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "notes": [
+        "Housing choices are mutually exclusive; confirm discounts and insurance option. Hospital charge rounded to fils; confirm invoice.",
+        "Student supplies food, transportation and personal spending; exact course schedule and due months must be confirmed."
+      ]
+    },
+    {
+      "id": "ku",
+      "name": "Khalifa University",
+      "program": "BSc Computer Science",
+      "currency": "AED",
+      "checked_on": "2026-12-29",
+      "tuition": [
+        {
+          "label": "BSc per registered credit hour",
+          "amount": "2500",
+          "period": "per_credit",
+          "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "fees": [],
+      "scholarships": [
+        {
+          "name": "International Tier I",
+          "policy_summary": "100% tuition at CGPA ≥3.3; 75% at 3.0–3.29; 50% at 2.5–2.99; 25% at 2.0–2.49; 0% below 2.0. 2025–26 catalog; confirm current offer and possible postgraduate study/employment obligation.",
+          "source_url": "https://ku-ae.smartcatalogiq.com/en/2025-2026/undergraduate-catalog/undergraduate-admissions-and-scholarships/scholarships/scholarships-for-international-students",
+          "checked_on": "2026-12-29"
+        },
+        {
+          "name": "International Tier II",
+          "policy_summary": "Engineering 50%, Science 75% at CGPA ≥3.0; lower GPA reduces award by category; verify category and offer before modeling.",
+          "source_url": "https://ku-ae.smartcatalogiq.com/en/2025-2026/undergraduate-catalog/undergraduate-admissions-and-scholarships/scholarships/scholarships-for-international-students",
+          "checked_on": "2026-12-29"
+        }
+      ],
+      "living_costs": [
+        {
+          "label": "Fall/spring shared undergraduate room",
+          "amount": "10000",
+          "period": "per_semester",
+          "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Fall/spring single undergraduate room, alternative",
+          "amount": "20000",
+          "period": "per_semester",
+          "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Housing security deposit",
+          "amount": "2000",
+          "period": "one_time",
+          "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Optional weekend return transport beyond 80 km, if eligible",
+          "amount": "2000",
+          "period": "per_semester",
+          "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "notes": [
+        "BSc typical four years; institution estimates AED 81,250/year, not an extra charge. Actual tuition depends on registered credits and any zero-credit charges. Housing eligibility restricted; campus shuttle free.",
+        "Student supplies food, other transport, and personal spending; verify exact schedule and mandatory fees."
+      ]
+    },
+    {
+      "id": "hwd",
+      "name": "Heriot-Watt University Dubai",
+      "program": "BSc (Hons) Computer Science (3–4 years)",
+      "currency": "AED",
+      "checked_on": "2026-12-29",
+      "tuition": [
+        {
+          "label": "Full-time annual tuition January 2027; VAT included",
+          "amount": "82264",
+          "period": "per_year",
+          "source_url": "https://www.hw.ac.uk/dubai/study/undergraduate/computer-science",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "fees": [
+        {
+          "label": "Refundable security deposit",
+          "amount": "1000",
+          "period": "one_time",
+          "source_url": "https://www.hw.ac.uk/dubai/study/fees-and-funding/tuition-fees",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": "Undergraduate Merit Scholarship",
+          "policy_summary": "30%, 40% or 50% of NET FIRST-YEAR tuition only, split equally across annual instalments over study duration. Not a recurring annual percentage. Confirm eligibility and award payment plan; direct Year 2 entry rules differ.",
+          "source_url": "https://www.hw.ac.uk/dubai/study/fees-and-funding/scholarships-and-discounts/undergraduate-merit-scholarship",
+          "checked_on": "2026-12-29"
+        }
+      ],
+      "living_costs": [],
+      "notes": [
+        "10% first-year tuition instalment due at offer acceptance, not an additional fee; confirm actual remaining schedule and intake.",
+        "No verified contracted housing/food/transport figures; enter personal costs. Third-party living estimates omitted."
+      ]
+    },
+    {
+      "id": "aud",
+      "name": "American University in Dubai",
+      "program": "Undergraduate tuition (BSc Computer Engineering candidate)",
+      "currency": "AED",
+      "checked_on": "2026-12-29",
+      "tuition": [
+        {
+          "label": "Full-time tuition 12–16 credits",
+          "amount": "53025",
+          "period": "per_semester",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Below 12 credits; alternative to full-time rate",
+          "amount": "4599",
+          "period": "per_credit",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Overload charge only above 16 credits",
+          "amount": "3549",
+          "period": "per_credit",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "fees": [
+        {
+          "label": "Mandatory services and technology fee",
+          "amount": "1000",
+          "period": "per_semester",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": "AUD Senior Scholarship",
+          "policy_summary": "25%, 50% or 100% of up to 32 credit hours in one academic year; final-year status, CGPA ≥3.5, no conduct violations. Housing/books/fees excluded; not a first-year scholarship.",
+          "source_url": "https://www.aud.edu/admissions/scholarships",
+          "checked_on": "2026-12-29"
+        }
+      ],
+      "living_costs": [
+        {
+          "label": "Shared room",
+          "amount": "8500",
+          "period": "per_semester",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Single room if available, alternative",
+          "amount": "14000",
+          "period": "per_semester",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        },
+        {
+          "label": "Refundable housing deposit",
+          "amount": "1000",
+          "period": "one_time",
+          "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "notes": [
+        "Housing choices are alternatives. Annual base tuition and service fee is AED 108,050; do not add it again.",
+        "Confirm admission/deposit credits, exact semester dates and program-specific fees; student supplies food, transport and other personal expenses."
+      ]
+    },
+    {
+      "id": "uaeu",
+      "name": "United Arab Emirates University",
+      "program": "BSc Computer Science (international, 2026–27 onwards)",
+      "currency": "AED",
+      "checked_on": "2026-12-29",
+      "tuition": [
+        {
+          "label": "Tuition per registered credit; 120-credit degree total AED 319,320",
+          "amount": "2661",
+          "period": "per_credit",
+          "source_url": "https://www.uaeu.ac.ae/en/dvcsae/student_account_office/program-and-housing-rates-international-students-undergraduate-students.shtml",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "fees": [],
+      "scholarships": [
+        {
+          "name": "Chancellor Elite 100%",
+          "policy_summary": "Tuition only; competitive. Minimum 98% secondary, English/math evidence; retain CGPA ≥3.8 and at least 15 credits each regular semester; no stacking.",
+          "source_url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
+          "checked_on": "2026-12-29"
+        },
+        {
+          "name": "Chancellor Elite 75%",
+          "policy_summary": "Tuition only; competitive. Minimum 95% secondary, English/math evidence; retain CGPA ≥3.6 and at least 15 credits each regular semester; no stacking.",
+          "source_url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
+          "checked_on": "2026-12-29"
+        },
+        {
+          "name": "Chancellor Talented 50%",
+          "policy_summary": "Tuition only; talent evidence; retain CGPA ≥2.75 and related activities; no stacking.",
+          "source_url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
+          "checked_on": "2026-12-29"
+        }
+      ],
+      "living_costs": [
+        {
+          "label": "International non-scholarship undergraduate housing including food/transport services; eligible residents outside Al Ain",
+          "amount": "5000",
+          "period": "per_semester",
+          "source_url": "https://uaeu.ac.ae/en/campus_life/residential/housing-fees.shtml",
+          "checked_on": "2026-12-29",
+          "estimate": false
+        }
+      ],
+      "notes": [
+        "Do not count included housing food/transport services twice. Confirm housing eligibility and coverage; student supplies remaining personal expenses.",
+        "Verify individual admission fees, due months and current award contract."
+      ]
+    }
+  ],
+  "note": "Five sourced tuition presets reviewed from team’s 29 December 2026 sheet. These are partial reference data, not complete budgets, approved scholarships, or invoices. Missing costs are unknown, not zero. Student must enter explicit monthly living/transport/other costs and confirm payment schedules. Select the applicable tuition and housing option; do not sum alternatives."
 }

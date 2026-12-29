@@ -32,7 +32,7 @@ On Windows use `curl.exe`. [Integration contract](docs/INTEGRATION.md) | [Archit
 
 - 1–120 months, indexed from 1; international currency inputs converted to canonical USD.
 - Income = monthly support + other income + cash grant + hourly wage × weekly work hours × 52/12.
-- Expense = living + transport + other costs + gross scheduled tuition − tuition discount.
+- Expense = living + transport + other costs + scheduled non-tuition bills + gross scheduled tuition − tuition discount. Three monthly expense fields and the tuition schedule must be entered explicitly; missing costs are rejected.
 - Discount = percentage of scheduled gross tuition; a scholarship-loss scenario removes the waiver **and recurring scholarship cash grant**, starting on the selected month.
 - Closing balance = opening balance + income − expense. A month closing below zero is a shortfall. Zero is not negative. A later recovery does not erase an earlier shortfall.
 - Funding gap = max(0, −minimum closing balance). A positive final balance does **not** prove every month can be paid.
@@ -46,9 +46,9 @@ The bundled [FX snapshot](data/exchange_rates.json) uses the [ECB's 24 December 
 
 | Component | Owner | Status |
 |---|---|---|
-| Calculation engine, scenarios, API, FX and GitHub | Areeba | Backend implemented; 26 local tests passed |
+| Calculation engine, scenarios, API, FX and GitHub | Areeba | Backend implemented; tested catalog and budget completeness |
 | Student frontend and charts | Fejro | Integrate using v1 endpoints |
 | Cheapest realistic fix and AI explanation | Yash | Candidate evaluation contract ready; own implementation pending |
-| Sourced university data and presentation | Aiman | Catalog interface ready; real entries pending |
+| Sourced university data and presentation | Aiman | Five sourced partial records; personal expenses entered by students |
 
 Start your own feature branch, keep teammate files intact, and use pull requests for integration. All student inputs are transient; do not commit real student information or secrets. Use only synthetic examples in GitHub. Host is local by default; deployment with public access requires extra security controls. The backend does not provide financial, visa or scholarship eligibility advice. No Devpost submission or public deployment is included in this backend foundation.

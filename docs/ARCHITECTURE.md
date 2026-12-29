@@ -20,4 +20,4 @@ flowchart LR
 
 **Flow:** choose a university preset or manually enter values; frontend sends the full plan; backend converts each booked line into USD cents using the bundled dated snapshot; computes each month and independently evaluates alternative scenarios; frontend converts no amounts itself (use the returned display section); Yash can send candidate alternatives for verification and rank the resulting feasible options; the explanation quotes returned amounts only.
 
-**Ownership:** The API and data interface are delivered here. Real university records, UI and optimization/AI remain separately owned by their respective teammates. No user accounts, payment processing or external AI calls are present. Financial projections are estimates, not advice or a guarantee.
+**Ownership:** The API and data interface are delivered here. Five sourced partial university records are included from Aiman’s data sheet, independently verified. Frontend and optimizer remain separately owned by their respective teammates. No user accounts, payment processing or external AI calls are present. Financial projections are estimates, not advice or a guarantee.
